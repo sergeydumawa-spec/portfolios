@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Максим — веб-разработчик | Портфолио</title>
+<meta name="description" content="Разрабатываю сайты для бизнеса. Четыре проекта для загородного отдыха в Беларуси — от каталога домов до расчёта стоимости проживания.">
+<style>
+@font-face{font-family:Manrope;src:url(Manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{--accent:#c0fb70;--line:#ffffff24;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#0b0c0c;color:#f5f5f3;font:500 16px Manrope,Arial,sans-serif}
+.grid{background:linear-gradient(transparent 75%,#0b0c0c),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,52px 52px,52px 52px}
+header,section,footer{width:min(88%,1210px);margin:auto}
+header,nav,.actions,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650}
+a{text-decoration:none;color:inherit}
+button{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:none}
+b,a:hover,button:hover,small{color:var(--accent)}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo b{font:700 22px Consolas,monospace}
+nav{gap:40px;color:#bebfbe}
+.hero{display:grid;grid-template-columns:61% 36%;gap:3%;align-items:center;padding:clamp(54px,6vw,94px) 0}
+small{font:13px/1.5 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(8vw,110px);line-height:1;letter-spacing:-.075em;margin:26px 0 30px}
+h1 b{display:inline-block;width:.49em;height:.085em;background:var(--accent);margin-left:.06em}
+p{color:#afb1b2;line-height:1.65;max-width:56ch}
+.hero p{font-size:clamp(16px,1.35vw,19px);max-width:43ch}
+.actions{justify-content:flex-start;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;border:1px solid #ffffff40;border-radius:10px;padding:16px 23px;font-size:15px;font-weight:750;transition:.2s}
+.primary,.btn:hover{background:var(--accent);color:#101210;border-color:transparent}
+.primary:hover{background:white}
+figure{margin:0;position:relative;aspect-ratio: .86}
+figure img{width:100%;height:100%;position:absolute;object-fit:cover;object-position:center 14%;border-radius:18px;filter:grayscale(1) brightness(.85) contrast(1.09)}
+figure:after,figure:before{content:'';position:absolute;z-index:1;width:40px;height:40px;border:2px solid var(--accent)}
+figure:before{top:-8px;left:-8px;border-width:2px 0 0 2px;border-radius:22px 0 0}
+figure:after{right:-8px;bottom:-8px;border-width:0 2px 2px 0;border-radius:0 0 22px}
+section:not(.hero),footer{border-top:1px solid var(--line);padding:64px 0 86px}
+h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.065em;line-height:1.13}
+sup{font:14px monospace;color:var(--accent);letter-spacing:0;vertical-align:top}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 32px;margin-top:42px}
+.shot{position:relative;overflow:hidden;border-radius:16px;display:block;width:100%;margin-bottom:24px}
+.shot img{display:block;width:100%;height:auto;transition:.45s}
+.shot:hover img{transform:scale(1.04)}
+.shot span{position:absolute;right:14px;bottom:14px;background:#111e;padding:10px 14px;border-radius:9px;font-size:13px}
+h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.045em;margin:9px 0}
+h3 b{float:right;font-weight:400}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#about p{font-size:19px;color:#d4d5d4}
+#contact p{margin:20px 0 30px}
+footer{padding:28px 0;color:#aaa;font-size:14px}
+dialog{background:#151616;border:1px solid #444;border-radius:14px;width:min(1240px,96vw);max-width:none;padding:12px}
+dialog::backdrop{background:#000d}
+.row{gap:12px;margin:0 4px 12px;font-size:14px}
+.row a{color:var(--accent);margin-left:auto}
+.row button{font-size:26px;width:36px}
+iframe{width:100%;height:75dvh;border:0;background:white;display:block}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+.btn{padding:14px;gap:10px;font-size:14px}
+nav{gap:20px}
+}
+@media(max-width:720px){
+header{height:72px}.logo{font-size:19px}nav{font-size:13px;gap:14px}header>a:last-child{display:none}
+.hero,.projects,#about{grid-template-columns:100%;gap:40px}
+.hero{padding:44px 0}
+h1{font-size:13vw;margin:20px 0 24px}
+figure{aspect-ratio:1.18}figure img{object-position:center 13%}
+.actions{gap:8px;margin-top:24px}.btn{padding:14px 12px;gap:6px;font-size:clamp(12px,3.35vw,15px)}
+section:not(.hero){padding:44px 0}
+small{font-size:11px}.projects{margin-top:28px}
+#about{gap:20px}#about p{font-size:17px}
+.row{font-size:12px;gap:5px}
+}
+@media(max-width:370px){nav a:nth-child(2){display:none}.actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+:root{--accent:#eee;scroll-padding-top:92px}
+body{background:#0a0a0a;isolation:isolate}
+.grid{background:none}
+header{position:sticky;top:14px;z-index:5;height:60px;background:#0d0d0de8;backdrop-filter:blur(16px);border:1px solid #292929;border-radius:14px;padding:0 22px;margin-top:14px;font:13px Consolas,monospace}
+.logo,.logo b{font:15px Consolas,monospace;letter-spacing:0}
+nav a.active{color:white;text-decoration:underline;text-underline-offset:6px}
+small,sup{color:#999}
+h1 span{display:block;color:#a1a1a1}
+h1 b{height:.08em}
+figure:before,figure:after{display:none}
+figure{overflow:hidden;border-radius:16px}
+figure img{transition:filter .6s,scale .8s}
+figure:hover img{filter:none;scale:1.04}
+#about{align-items:center;grid-template-columns:37% 1fr;gap:7%}
+#about figure{aspect-ratio:4/5}#about img{object-position:70% 42%}
+#about p{font-size:clamp(16px,1.3vw,19px);margin-top:19px;color:#bababa}
+small+h2{margin-top:12px}
+.stack{display:grid;grid-template-columns:1fr 30% 1fr;align-items:center;gap:5%;margin:42px 0 64px}
+.stack svg{width:100%;max-width:260px;justify-self:center;color:#666;transform:rotate(12deg)}
+.stack strong{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,2vw,28px)}
+.stack div:last-child strong{flex-direction:row-reverse}
+.stack i{display:grid;place-items:center;width:50px;height:50px;border-radius:12px;background:#eee;color:#111;font:bold 18px monospace}
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.ai div{background:#121212;border:1px solid #282828;border-radius:14px;padding:22px;transition:.3s}
+.ai div:hover{border-color:#777;transform:translateY(-4px)}
+.ai strong{display:block;font-size:20px;margin:22px 0 6px}
+.ai p{font-size:14px}
+@media(max-width:980px){.ai{grid-template-columns:repeat(2,1fr)}nav{gap:16px}}
+@media(max-width:720px){
+header{width:94%;padding:0 10px;justify-content:center;height:50px;top:8px}
+.logo{display:none}nav{width:100%;justify-content:space-around;font-size:clamp(11px,3vw,14px);gap:4px}
+nav a:nth-child(2){display:block}
+#about{grid-template-columns:1fr;gap:26px}
+#about figure{aspect-ratio:1.35}
+#about img{object-position:70% 42%}
+.stack{grid-template-columns:1fr 1fr;gap:14px;margin:25px 0 40px}
+.stack svg{grid-column:1/-1;grid-row:1;width:42%}
+.stack strong{font-size:15px;gap:6px;padding:12px 0}
+.stack i{width:32px;height:32px;font-size:12px}
+.ai{gap:9px}.ai div{padding:14px}.ai strong{font-size:16px}.ai p{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(25px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes orbit{to{transform:rotate(-12deg)}}
+.hero>div>*,.hero figure,dialog[open],.visible{animation:rise .75s cubic-bezier(.2,.7,.25,1) backwards}
+.hero h1{animation-delay:.1s}h1 span{animation:rise .85s .22s backwards}
+.hero p,.hero figure{animation-delay:.32s}.hero .actions{animation-delay:.45s}
+h1 b{animation:blink 1.15s steps(1) infinite}
+.stack svg{animation:orbit 7s ease-in-out infinite alternate}
+.waiting{opacity:0}
+}
+</style>
+<link rel="stylesheet" href="depth.css">
+<body id="top">
+<div class="scene" aria-hidden="true">
+<div class="plane"></div>
+<div class="layer">
+<img src="1.jpg" alt="" style="--x:47%;--y:18%;--r:10deg">
+<img src="2.jpg" class="far" alt="" style="--x:79%;--y:90%;--r:-12deg">
+<i style="--x:31%;--y:80%;--r:14deg">JS</i>
+<i style="--x:95%;--y:14%;--r:14deg">&lt;/&gt;</i>
+</div>
+<div class="layer">
+<img src="0.jpg" alt="" style="--x:1%;--y:74%;--r:-14deg">
+<img src="3.jpg" alt="" style="--x:100%;--y:48%;--r:12deg">
+<i style="--x:56%;--y:65%;--r:-12deg"><svg viewBox="0 0 32 32"><path d="M3 2h26l-2.5 25L16 30 5.5 27zm5 5 1 11h11l-.4 3-3.6 1-4-1-.2-2H9l.4 4.5L16 26l7-2 1-9H12l-.4-4H24l.3-4z" fill-rule="evenodd"/></svg></i>
+<i style="--x:4%;--y:18%;--r:-16deg"><svg viewBox="0 0 32 32"><path d="M10 5v21M10 22Q23 22 23 11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="10" cy="5" r="4"/><circle cx="10" cy="26" r="4"/><circle cx="23" cy="9" r="4"/></svg></i>
+</div></div>
+
+
+<header><a class="logo" href="#top"><b>&lt;/&gt;</b> Максим</a><nav><a href="#work">Кейсы</a><a href="#about">Обо мне</a><a href="#tools">Инструменты</a><a href="#contact">Контакты</a></nav><div class="messengers"><a href="https://t.me/fixederi" target="_blank" rel="noopener">Telegram <b>↗</b></a><a href="https://wa.me/375297437571" target="_blank" rel="noopener">WhatsApp ↗</a></div></header>
+<main>
+<section class="hero">
+<div class="intro"><small><i></i> Портфолио / 2026</small>
+<h1>Максим<span>.</span></h1>
+<div class="role">Веб-разработчик</div>
+<p>Создаю сайты для бизнеса от эскиза до запуска. Проектирую интерфейсы, пишу код и добавляю анимацию.</p>
+<div class="actions"><a class="btn primary" href="#work">Мои работы <span>↓</span></a><a class="btn" href="#contact">Обсудить проект <span>↓</span></a></div></div>
+<figure class="portrait"><img src="008755d70866d592d2fe67f987d022c9.jpg" alt="Максим, веб-разработчик"><div class="orbit" aria-hidden="true"><i></i></div></figure>
+</section>
+
+<section id="work"><small>// 01 &nbsp; Портфолио</small><h2>Избранные кейсы <sup>[04]</sup></h2>
+<div class="projects">
+<article>
+<button class="shot" data-id="0" aria-label="Предпросмотр сайта «Место встречи»"><div class="desk"><img src="0.jpg" width="1440" height="900" alt="Место встречи"></div><img class="phone" src="mobile0.jpg" alt="" loading="lazy"><span>Смотреть сайт ↗</span></button>
+<small>01 / Калькулятор стоимости</small>
+<h3><a href="https://mestovstreshi.pages.dev/" target="_blank" rel="noopener">Место встречи <b>↗</b></a></h3>
+<p>Для усадьбы у озера собрал видеопрезентацию и каталог номеров. Добавил расчёт стоимости по датам, типу размещения и числу гостей.</p>
+</article>
+<article>
+<button class="shot" data-id="1" aria-label="Предпросмотр сайта «Добры густ»"><div class="desk"><img src="1.jpg" width="1440" height="900" alt="Добры густ"></div><img class="phone" src="mobile1.jpg" alt="" loading="lazy"><span>Смотреть сайт ↗</span></button>
+<small>02 / Подбор дома</small>
+<h3><a href="https://dobrigyst.netlify.app/" target="_blank" rel="noopener">Добры густ <b>↗</b></a></h3>
+<p>Собрал на одном экране выбор дома или услуги, тарифа и размера компании. Отдельно показал цены, развлечения и отзывы гостей.</p>
+</article>
+<article>
+<button class="shot" data-id="2" aria-label="Предпросмотр сайта «Королёв Стан»"><div class="desk"><img src="2.jpg" width="1440" height="900" alt="Королёв Стан"></div><img class="phone" src="mobile2.jpg" alt="" loading="lazy"><span>Смотреть сайт ↗</span></button>
+<small>03 / Каталог жилья</small>
+<h3><a href="https://karalevstan.netlify.app/" target="_blank" rel="noopener">Королёв Стан <b>↗</b></a></h3>
+<p>Разделил варианты проживания на шале и комнаты в большом доме. Добавил фотографии, цены за сутки и кнопки связи в WhatsApp и Telegram.</p>
+</article>
+<article>
+<button class="shot" data-id="3" aria-label="Предпросмотр сайта «Струбка»"><div class="desk"><img src="3.jpg" width="1440" height="900" alt="Струбка"></div><img class="phone" src="mobile3.jpg" alt="" loading="lazy"><span>Смотреть сайт ↗</span></button>
+<small>04 / Фотогалерея</small>
+<h3><a href="https://farmsteadstrubka.netlify.app/" target="_blank" rel="noopener">Струбка <b>↗</b></a></h3>
+<p>Показал дом, баню и территорию в фотогалерее. Собрал варианты отдыха по сезонам, карту проезда и переход к бронированию в WhatsApp.</p>
+</article>
+</div></section>
+<section id="about">
+<figure><img loading="lazy" src="008755d70866d592d2fe67f987d022c9.jpg" alt="Портрет Максима"></figure>
+<div><small>// 02 &nbsp; Знакомство</small><h2>Обо мне</h2>
+<p>Я Максим. Люблю сайты, которые передают атмосферу места и помогают спланировать поездку.</p>
+<p>Например, для «Места встречи» я поставил рядом видео усадьбы и калькулятор. Пока гости смотрят, где проведут выходные, они могут выбрать номер и узнать стоимость на свои даты.</p>
+<p>Ещё я монтирую видео, делаю игры и пишу Telegram-ботов. Монтаж научил меня чувствовать ритм. В интерфейсе это помогает понять, где дать человеку рассмотреть фотографию, а где сразу показать нужную кнопку.</p>
+</div></section>
+<section id="tools"><small>// 03 &nbsp; Рабочий процесс</small><h2>Мои инструменты</h2>
+<div class="stack">
+<div><strong><i>&lt; &gt;</i>HTML</strong><strong><i>#</i>CSS</strong></div>
+<svg viewBox="-110 -110 220 220" aria-hidden="true" fill="none" stroke="currentColor">
+<circle r="98"/><ellipse rx="24" ry="98"/><ellipse rx="48" ry="98"/><ellipse rx="70" ry="98"/><ellipse rx="88" ry="98"/>
+<path d="M-63.079315151640635 -75h126.15863030328127"/><path d="M-89.46507698538016 -40h178.93015397076033"/><path d="M-98 0h196"/><path d="M-89.46507698538016 40h178.93015397076033"/><path d="M-63.079315151640635 75h126.15863030328127"/>
+<ellipse rx="109" ry="36" transform="rotate(-32)" stroke="white"/></svg>
+<div><strong><i>JS</i>JavaScript</strong><strong><i>⑂</i>Git</strong></div></div>
+<h3>ИИ в работе</h3><div class="ai"><div><small>/ 01</small><strong>Claude</strong><p>Разбор кода и поиск ошибок</p></div>
+<div><small>/ 02</small><strong>GPT</strong><p>Идеи, тексты и сценарии</p></div>
+<div><small>/ 03</small><strong>OpenCode</strong><p>Правки проекта из терминала</p></div>
+<div><small>/ 04</small><strong>Gemini Omni Flash</strong><p>Видео со звуком</p></div>
+<div><small>/ 05</small><strong>Nano Banana</strong><p>Обложки и раскадровки</p></div>
+<div><small>/ 06</small><strong>Seedance 2.5</strong><p>Анимация по референсам</p></div>
+<div><small>/ 07</small><strong>Higgsfield</strong><p>Движение камеры в кадре</p></div>
+<div><small>/ 08</small><strong>Codex</strong><p>Вёрстка и проверка сайта</p></div></div>
+</section>
+<section id="contact"><small>// 04 &nbsp; Контакты</small><h2>Есть идея для сайта<b>?</b></h2><p>Расскажите о проекте в Telegram или WhatsApp. Для начала хватит пары предложений.</p>
+<a class="btn primary" href="https://t.me/fixederi" target="_blank" rel="noopener">Telegram · @fixederi ↗</a> <a class="btn whatsapp" href="https://wa.me/375297437571" target="_blank" rel="noopener">WhatsApp ↗</a> <button class="copy" aria-live="polite">Скопировать ник Telegram</button></section>
+</main><footer>© 2026 Максим<a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="name"><div class="row"><button class="prev" aria-label="Предыдущий проект">←</button><strong id="name" aria-live="polite"></strong><button class="next" aria-label="Следующий проект">→</button><button class="device" aria-pressed="false">На телефоне</button><a target="_blank" rel="noopener">Открыть сайт ↗</a><button class="close" aria-label="Закрыть">×</button></div><iframe title="Предпросмотр проекта" loading="lazy"></iframe></dialog>
+<script>
+const modal=document.querySelector('dialog'),frame=modal.querySelector('iframe');
+const shots=[...document.querySelectorAll('.shot')];
+let index=0;
+function preview(n){
+ index=(n+shots.length)%shots.length;
+ const button=shots[index];
+ const link=button.parentElement.querySelector('a');
+ modal.querySelector('strong').textContent=button.querySelector('img').alt;
+ modal.querySelector('a').href=frame.src=link.href;
+ if(!modal.open)modal.showModal();
+}
+shots.forEach((button,i)=>button.onclick=()=>preview(i));
+modal.querySelector('.next').onclick=()=>preview(index+1);
+modal.querySelector('.prev').onclick=()=>preview(index-1);
+modal.querySelector('.device').onclick=e=>{
+ const mobile=modal.classList.toggle('compact');
+ e.target.setAttribute('aria-pressed',mobile);
+ e.target.textContent=mobile?'На компьютере':'На телефоне';
+};
+modal.querySelector('.close').onclick=()=>modal.close();
+const copyButton=document.querySelector('.copy');
+copyButton.onclick=async()=>{
+ try{await navigator.clipboard.writeText('@fixederi');copyButton.textContent='Ник скопирован'}
+ catch{copyButton.textContent='@fixederi';getSelection().selectAllChildren(copyButton)}
+ setTimeout(()=>copyButton.textContent='Скопировать ник Telegram',2500);
+};
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclose=()=>frame.src='about:blank';
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches && 'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return;
+ if(target.matches('.ai div,article'))target.style.setProperty('--delay',(target.offsetLeft>innerWidth*.45?.09:0)+'s');
+ target.classList.replace('waiting','visible');
+ reveal.unobserve(target);
+ }),{rootMargin:'0px 0px 20px'});
+ document.querySelectorAll('h2,article,#about figure,#about p,.stack,.ai div,#contact p').forEach(el=>{
+ if(el.getBoundingClientRect().top>innerHeight){el.classList.add('waiting');reveal.observe(el)}
+ });
+}
+const links=[...document.querySelectorAll('nav a')];
+function highlight(){
+ const active=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.45).pop();
+ links.forEach(a=>a.classList.toggle('active',a===active));
+}
+addEventListener('scroll',highlight,{passive:true});highlight();
+</script><script src="depth.js"></script></body></html>
+
+
+
